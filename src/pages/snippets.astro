@@ -1,0 +1,188 @@
+---
+import type { GetStaticPaths, MarkdownHeading, MarkdownInstance } from "astro";
+import Layout from "../layouts/Layout.astro";
+import type Frontmatter from "../types/frontmatter";
+import path from "path";
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+import TreeNode from "../types/TreeNode";
+
+const files = import.meta.glob<MarkdownInstance<Frontmatter>>('../snippets/*.md', { eager: true });
+
+const snippets = Object.entries(files)
+  .map(([path, content]) => {
+    // Extract the id from the filename (e.g., "../snippets/5.md" -> 5)
+    const id = parseInt(path.split('/').pop()?.replace('.md', '') || '0', 10) || 0;
+    return { ...content, id };
+  })
+  .sort((a, b) => a.id - b.id);
+
+
+let tableOfContents = "";
+---
+
+<style>
+  .container {
+		max-width: 55rem;
+		margin: auto;
+    padding: 1rem;
+    padding-top: 0;
+	}
+  #scrollToTop {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    border: none;
+    background: transparent;
+    color: var(--theme-bright-text-color);
+    font-size: 3rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1000;
+    transform: scale(calc(1 / var(--zoom)));
+    transition: color 0.3s ease;
+  }
+  #scrollToTop.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  @keyframes bounce-up {
+    0%, 100% { transform: translateY(0) scale(calc(1 / var(--zoom))); }
+    50% { transform: translateY(-5px) scale(calc(1 / var(--zoom))); }
+  }
+  #scrollToTop:hover {
+    animation: bounce-up 0.3s ease;
+    color: var(--purple-light);
+  }
+  #timeinfo {
+    display: flex;
+    justify-content: space-between;
+  }
+  .lastModified,
+  .readingTime {
+    font-size: 0.9em;
+    color: #737373;
+  }
+  .readingTime::before {
+    content: "⏳ ";
+  }
+</style>
+
+<style is:global>
+  #table-of-contents h3 {
+    text-align: center;
+  }
+  #table-of-contents {
+    /* display flex is in inline css */
+    align-items: center;
+
+    position: fixed;
+    padding-left: 1rem;
+    padding-right: 2rem;
+    max-width: 100%;
+    background-color: var(--theme-background-color);
+    border-radius: 1rem 0 0 1rem;
+
+    transform: translateX(100%);
+    transition: transform 0.2s ease-in-out, right 0.2s ease-in-out;
+
+    right: 3rem;
+    border: 1px solid var(--purple-light);
+
+    @media screen and (max-width: 75rem) {
+      display: none !important;
+    }
+  }
+  #table-of-contents:hover {
+    right: -1px;
+    transform: translateX(0);
+  }
+  #table-of-contents .leftarrow {
+    color: var(--theme-bright-text-color);
+    font-size: 1.5em;
+    opacity: 1;
+    transition: opacity 0.2s ease-in-out;
+  }
+  #table-of-contents:hover .leftarrow {
+    opacity: 0;
+  }
+  #table-of-contents ul {
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+  }
+  #table-of-contents:hover ul {
+    opacity: 1;
+  }
+  #table-of-contents.keep-showing {
+    right: -1px;
+    transform: translateX(100%);
+  }
+
+  #static-table-of-contents {
+    border-radius: 1rem;
+    border: 1px solid var(--purple-light);
+  }
+
+  #static-table-of-contents h3 {
+    padding-left: 1.3rem;
+  }
+
+  span.sectionTime {
+    font-size: 0.7em;
+    color: #737373;
+    padding-left: .5rem;
+  }
+
+  span.sectionTime::before {
+    content: "~";
+  }
+
+  span.sectionTime::after {
+    content: " min";
+  }
+</style>
+
+<Layout title={"Code Snippets Title"}>
+  <div>
+    <Navigation title={"Code Snippets Title"}/>
+
+    <div id="table-of-contents" class="keep-showing" style=`display: ${false && tableOfContents != "" ? "flex" : "none"}`>
+      <div>
+        <p class="leftarrow">❮</p>
+      </div>
+      <div>
+        <h3>Table of contents</h3>
+        <div id="table-of-contents-content" set:html={tableOfContents}></div>
+      </div>
+    </div>
+    
+    <div class="container">
+      <div class="float">
+        <button id="scrollToTop" aria-label="Scroll to top" title="Scroll to top">^</button>
+      </div>
+      <div id="timeinfo">
+        <!-- <p class="lastModified">
+          {frontmatter.modified && 
+            <span>{frontmatter.modified}</span>
+          }
+        </p> -->
+      </div>
+      <!-- {frontmatter.article && tableOfContents != "" &&
+        <div id="static-table-of-contents">
+          <h3>Table of contents</h3>
+          <div set:html={tableOfContents}></div>
+        </div>
+      } -->
+      {snippets.map(snippet => 
+        <h2><a id={snippet.id.toString()} href={"#"+snippet.id.toString()}>{snippet.frontmatter.title}</a></h2>
+        <snippet.Content/>
+        <br/>
+        <hr/>
+      )}
+    </div>
+    <Footer />
+  </div>
+</Layout>
+

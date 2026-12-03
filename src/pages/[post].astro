@@ -112,7 +112,9 @@ if (headings) {
 <Layout title={frontmatter?.title}>
   <div>
     <Navigation title={frontmatter?.title}/>
-    <FloatingTableOfContents tableOfContents={tableOfContents}/>
+    {frontmatter?.article && tableOfContents != "" &&
+      <FloatingTableOfContents tableOfContents={tableOfContents}/>
+    }
     <div class="container">
       <ScrollToTopButton/>
       <TimeInfo readingTime={frontmatter.article && readingTime} lastModified={frontmatter.modified}/>

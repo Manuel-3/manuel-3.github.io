@@ -43,6 +43,10 @@ const tableOfContents = `<ul>
     <Navigation title={"Figura Code Snippets"}/>
     <div class="container">
       <ScrollToTopButton/>
+      <div id="static-table-of-contents">
+        <h3>Table of contents</h3>
+        <div set:html={tableOfContents}></div>
+      </div>
       {snippets.map(snippet => 
         <h2><a id={snippet.id.toString()} href={`#${snippet.id}`}>{snippet.frontmatter.title || `Snippet ${snippet.id}`}</a></h2>
         <snippet.Content/>

@@ -1,0 +1,65 @@
+<style>
+  #scrollToTop {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    border: none;
+    background: transparent;
+    color: var(--theme-bright-text-color);
+    font-size: 3rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1000;
+    transform: scale(calc(1 / var(--zoom)));
+    transition: color 0.3s ease;
+  }
+  #scrollToTop.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  @keyframes bounce-up {
+    0%, 100% { transform: translateY(0) scale(calc(1 / var(--zoom))); }
+    50% { transform: translateY(-5px) scale(calc(1 / var(--zoom))); }
+  }
+  #scrollToTop:hover {
+    animation: bounce-up 0.3s ease;
+    color: var(--purple-light);
+  }
+</style>
+
+<div class="float">
+  <button id="scrollToTop" aria-label="Scroll to top" title="Scroll to top">^</button>
+</div>
+
+<script is:inline data-astro-rerun>
+  btn = document.getElementById("scrollToTop");
+  goBackButton = document.getElementById("goBackButton");
+  tableOfContentsElement = document.getElementById("table-of-contents");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 500) {
+      btn.classList.add("show");
+    } else {
+      btn.classList.remove("show");
+    }
+    if (window.scrollY > 50) {
+      goBackButton.classList.remove("outline-on-hover")
+    } else {
+      goBackButton.classList.add("outline-on-hover")
+    }
+    if (window.scrollY > 50) {
+      tableOfContentsElement.classList.remove("keep-showing")
+    } else {
+      tableOfContentsElement.classList.add("keep-showing")
+    }
+  });
+
+  btn.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+</script>

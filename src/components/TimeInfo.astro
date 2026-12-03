@@ -1,0 +1,26 @@
+<style>
+  #timeinfo {
+    display: flex;
+    justify-content: space-between;
+  }
+  .lastModified,
+  .readingTime {
+    font-size: 0.9em;
+    color: #737373;
+  }
+  .readingTime::before {
+    content: "⏳ ";
+  }
+</style>
+<div id="timeinfo">
+  <p class="readingTime">
+    {Astro.props.readingTime &&
+      <span>~{Astro.props.readingTime} minute read</span>
+    }
+  </p>
+  <p class="lastModified">
+    {Astro.props.modified && 
+      <span>{Astro.props.modified}</span>
+    }
+  </p>
+</div>

@@ -39,6 +39,11 @@ const posts = Object.values(import.meta.glob<MarkdownInstance<Frontmatter>>('../
             href={'/'+path.basename(post.file).replace('.md','')}
           />
         )}
+        <Card
+          title="Figura Code Snippets"
+          description={"Collection of code snippets for various use cases"}
+          href={'/snippets'}
+        />
       </div>
     </div>
     <Footer />

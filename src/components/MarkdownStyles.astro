@@ -1,0 +1,138 @@
+<!-- General Styles -->
+<style is:global>
+  #table-of-contents h3 {
+    text-align: center;
+  }
+  #table-of-contents {
+    /* display flex is in inline css */
+    align-items: center;
+
+    position: fixed;
+    padding-left: 1rem;
+    padding-right: 2rem;
+    max-width: 100%;
+    background-color: var(--theme-background-color);
+    border-radius: 1rem 0 0 1rem;
+
+    transform: translateX(100%);
+    transition: transform 0.2s ease-in-out, right 0.2s ease-in-out;
+
+    right: 3rem;
+    border: 1px solid var(--purple-light);
+
+    @media screen and (max-width: 75rem) {
+      display: none !important;
+    }
+  }
+  #table-of-contents:hover {
+    right: -1px;
+    transform: translateX(0);
+  }
+  #table-of-contents .leftarrow {
+    color: var(--theme-bright-text-color);
+    font-size: 1.5em;
+    opacity: 1;
+    transition: opacity 0.2s ease-in-out;
+  }
+  #table-of-contents:hover .leftarrow {
+    opacity: 0;
+  }
+  #table-of-contents ul {
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+  }
+  #table-of-contents:hover ul {
+    opacity: 1;
+  }
+  #table-of-contents.keep-showing {
+    right: -1px;
+    transform: translateX(100%);
+  }
+
+  #static-table-of-contents {
+    border-radius: 1rem;
+    border: 1px solid var(--purple-light);
+  }
+
+  #static-table-of-contents h3 {
+    padding-left: 1.3rem;
+  }
+
+  span.sectionTime {
+    font-size: 0.7em;
+    color: #737373;
+    padding-left: .5rem;
+  }
+
+  span.sectionTime::before {
+    content: "~";
+  }
+
+  span.sectionTime::after {
+    content: " min";
+  }
+</style>
+
+<!-- Code Copy Button -->
+<style is:global>
+  .code-copy-wrapper {
+    position: relative;
+  }
+  .code-copy-btn {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    padding: 0.2rem 0.5rem;
+    border: none;
+    border-radius: 0.3rem;
+    background: transparent;
+    color: var(--theme-bright-text-color);
+    font-size: 1em;
+    cursor: pointer;
+    z-index: 10;
+    font-family: inherit;
+    pointer-events: auto;
+  }
+  .code-copy-wrapper:hover .code-copy-btn {
+    transition: opacity 0.2s ease, color 0.2s ease;
+    opacity: 1;
+  }
+  .code-copy-wrapper .code-copy-btn {
+    transition: opacity 0.2s ease, color 0.2s ease;
+    opacity: 0;
+  }
+  .code-copy-btn:hover {
+    color: var(--purple-light);
+  }
+  .code-copy-btn.copied {
+    color: #2d8d30;
+  }
+</style>
+<script is:inline data-astro-rerun>
+  const codeBlocks = document.querySelectorAll(".astro-code");
+  codeBlocks.forEach((code) => {
+    const text = code.textContent;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "code-copy-wrapper";
+    code.parentNode.insertBefore(wrapper, code);
+    wrapper.appendChild(code);
+
+    const btn = document.createElement("button");
+    btn.className = "code-copy-btn";
+    btn.textContent = "⧉";
+    btn.title = "Copy code";
+    wrapper.appendChild(btn);
+
+    btn.addEventListener("click", () => {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.classList.add("copied");
+        btn.textContent = "✓";
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.textContent = "⧉";
+        }, 2000);
+      });
+    });
+  });
+</script>

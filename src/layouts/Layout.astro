@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import Footer from "../components/Footer.astro";
 ---
 <!doctype html>
 <html lang="en">
@@ -8,11 +9,26 @@ import { ClientRouter } from "astro:transitions";
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/ico" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
+
 		<title>{ Astro.props.title || "Manuel-3 Github.io" }</title>
+
+    { Astro.props.description &&
+      <meta name="description" content={ Astro.props.description } />
+    }
+    <meta property="og:type" content="website" />
+    <!-- <metta property="og:url" content="https://manuel-3.github.io/thecurrentsubpage" /> -->
+    <meta property="og:title" content={ Astro.props.title || "Manuel-3 Github.io" } />
+    { Astro.props.description &&
+      <meta property="og:description" content={ Astro.props.description } />
+    }
+    <!-- <metta property="og:image" content="https://manuel-3.github.io/image.jpg" /> -->
 	</head>
-	<body>
+	<body class="site-wrapper">
     <div class="float"><button id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">☀︎</button></div>
-    <slot />
+    <main>
+      <slot />
+    </main>
+    <Footer />
     <ClientRouter fallback="animate"/>
 	</body>
 </html>
@@ -248,5 +264,13 @@ import { ClientRouter } from "astro:transitions";
     padding-bottom: .1rem;
     padding-left: 1rem;
     padding-right: 1rem;
+  }
+  .site-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex:1;
+  }
+  main {
+    flex:1;
   }
 </style>

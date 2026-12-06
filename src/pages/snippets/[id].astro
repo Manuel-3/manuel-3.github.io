@@ -1,0 +1,49 @@
+---
+import type { GetStaticPaths, MarkdownHeading, MarkdownInstance } from "astro";
+import Layout from "../../layouts/Layout.astro";
+import type Frontmatter from "../../types/frontmatter";
+import path from "path";
+import MarkdownStyles from "../../components/MarkdownStyles.astro";
+import Navigation from "../../components/Navigation.astro";
+
+export const getStaticPaths = (() => {
+  return Object.values(import.meta.glob<MarkdownInstance<Frontmatter>>('../../snippets/*.md', { eager: true }))
+    .map((instance) => {
+      return {
+        params: {
+          id: path.basename(instance.file).replace('.md', ''),
+        },
+      };
+    })
+}) satisfies GetStaticPaths;
+
+const { id : snippetId } = Astro.params;
+
+const thePost = Object.values(import.meta.glob<MarkdownInstance<Frontmatter>>('../../snippets/*.md', { eager: true }))
+  .find(p => path.basename(p.file).replace('.md','') === snippetId);
+
+const Content = thePost!.Content;
+const frontmatter = thePost!.frontmatter;
+
+---
+
+<style>
+  .container {
+    max-width: 55rem;
+    margin: auto;
+    padding: 1rem;
+    padding-top: 0;
+  }
+</style>
+
+<Layout title={frontmatter?.title} description={thePost!.rawContent}>
+  <div class="wrapper">
+    <Navigation title={"Figura Code Snippets"}/>
+    <div class="container">
+      <h2>{frontmatter?.title || `Snippet ${snippetId}`}</h2>
+      <Content/>
+    </div>
+  </div>
+</Layout>
+
+<MarkdownStyles/>

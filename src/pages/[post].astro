@@ -6,7 +6,6 @@ import path from "path";
 import TreeNode from "../types/TreeNode";
 import MarkdownStyles from "../components/MarkdownStyles.astro";
 import Navigation from "../components/Navigation.astro";
-import Footer from "../components/Footer.astro";
 import ScrollToTopButton from "../components/ScrollToTopButton.astro";
 import FloatingTableOfContents from "../components/FloatingTableOfContents.astro";
 import TimeInfo from "../components/TimeInfo.astro";
@@ -18,10 +17,10 @@ type MarkdownHeadingSection = MarkdownHeading & {
 
 export const getStaticPaths = (() => {
   return Object.values(import.meta.glob<MarkdownInstance<Frontmatter>>('../md/*.md', { eager: true }))
-    .map((post) => {
+    .map((instance) => {
       return {
         params: {
-          post: path.basename(post.file).replace('.md', ''),
+          post: path.basename(instance.file).replace('.md', ''),
         },
       };
     })
@@ -126,7 +125,6 @@ if (headings) {
       }
       <Content/>
     </div>
-    <Footer />
   </div>
 </Layout>
 

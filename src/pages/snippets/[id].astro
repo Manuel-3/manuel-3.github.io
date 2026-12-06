@@ -36,7 +36,7 @@ const frontmatter = thePost!.frontmatter;
   }
 </style>
 
-<Layout title={frontmatter?.title} description={thePost!.rawContent}>
+<Layout title={frontmatter?.title} description={thePost!.rawContent()}>
   <div class="wrapper">
     <Navigation title={"Figura Code Snippets"}/>
     <div class="container">

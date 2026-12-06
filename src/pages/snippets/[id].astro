@@ -25,6 +25,9 @@ const thePost = Object.values(import.meta.glob<MarkdownInstance<Frontmatter>>('.
 const Content = thePost!.Content;
 const frontmatter = thePost!.frontmatter;
 
+const rawContent = thePost!.rawContent();
+const firstCodeBlock = rawContent.indexOf("```");
+const preview = rawContent.substring(0, firstCodeBlock == -1 ? rawContent.length : firstCodeBlock).trim();
 ---
 
 <style>
@@ -36,7 +39,7 @@ const frontmatter = thePost!.frontmatter;
   }
 </style>
 
-<Layout title={frontmatter?.title} description={thePost!.rawContent()}>
+<Layout title={frontmatter?.title} description={preview}>
   <div class="wrapper">
     <Navigation title={"Figura Code Snippets"}/>
     <div class="container">
